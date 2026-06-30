@@ -3,9 +3,10 @@ import type { Book } from '../types/book'
 
 type BookRowProps = {
   book: Book
+  onDelete: (id: number) => void
 }
 
-export const BookRow: React.FC<BookRowProps> = ({ book }) => {
+export const BookRow: React.FC<BookRowProps> = ({ book, onDelete }) => {
   return (
     <tr>
       <td>{book.id}</td>
@@ -13,6 +14,9 @@ export const BookRow: React.FC<BookRowProps> = ({ book }) => {
       <td>{book.author}</td>
       <td>{book.price.toLocaleString()}円</td>
       <td>{book.categoryId}</td>
+      <td>
+        <button onClick={() => onDelete(book.id)}>削除</button>
+      </td>
     </tr>
   )
 }
