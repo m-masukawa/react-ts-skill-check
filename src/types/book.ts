@@ -18,10 +18,9 @@ export type Book = {
   author: string
   price: number
   categoryId: number
-  // TODO: 必要に応じてプロパティを追加する
+  category?: Category
 }
 
-// 新規登録フォームの入力（id は採番されるので含めない例）
 export type BookInput = {
   title: string
   author: string
